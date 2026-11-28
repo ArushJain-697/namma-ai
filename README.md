@@ -274,6 +274,22 @@ earlier soft temperature limit since boot, with none active during these runs. T
 so its decode speed isn't comparable with the 12.1 tokens/s above. Script: `scripts/pi_thread_bench.py`,
 raw numbers: `results/pi_thread_bench.json`.
 
+### Which thread count makes a whole quiz run fastest?
+
+Decode alone peaks at 2 threads, so we replayed the 16 model calls of one real summary-and-quiz run (2,957 prompt
+tokens, 329 generated) under each setting, three interleaved rounds, greedy decoding.
+
+| Threads | Median seconds for the 16 calls | Rounds |
+|---|---|---|
+| 4 | **41.8** | 41.82, 41.84, 41.66 |
+| 3 | 43.3 | 43.32, 42.98, 43.81 |
+| 2 | 49.9 | 50.10, 49.86, 49.93 |
+
+4 threads wins end to end: these calls read far more tokens than they write, and prompt reading scales with cores. All
+three settings produced identical text, with no throttling. Switching to 2 threads inside a generation, after the first
+token, crashed ExecuTorch 1.5.1 with a bus error, so we don't do it. This times the model calls only, not model loading
+or the rest of the pipeline. Script: `scripts/pi_thread_split.py`, raw numbers: `results/pi_thread_split.json`.
+
 ### What we optimised, measured before and after
 
 | Change | Before | After |
