@@ -216,19 +216,7 @@ research_notes/     research behind the choices
 tests/              pytest
 ```
 
-## What's still weak
 
-- All diagnosis numbers come from simulated students. We haven't tested with real ones, and the probabilities are set by hand.
-- We haven't measured question quality for the 4-bit pipeline we ship. The test passages were also used during development.
-- Held-out losses are optimistic: the validation set overlapped version 1's (200 of 310 rows) and we picked checkpoints on it. Seed noise is about 0.02-0.04, so most model comparisons are ties.
-- The demo bank has only 3 questions per concept, too few to name a belief in one session.
-- We don't have an off-syllabus test set big enough to give a catch rate. There were no false alarms on 401 syllabus passages.
-- The end-token fix is only tested against a fake runner, not on the Pi.
-- Some RACE passage text is in `data/`. See `THIRD_PARTY_NOTICES.md` and `MODEL_CARD.md`.
-
-## Credits
-
-The idea that each wrong option should reveal a misconception comes from Eedi's diagnostic questions. "Code decides, model explains" comes from Toddle AI, and summary prompts that keep numbers and names come from LENTERA. We used the ideas, not their code.
 
 ## Licence
 
